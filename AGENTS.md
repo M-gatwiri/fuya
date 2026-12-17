@@ -15,3 +15,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project documentation
+
+Before making product or implementation changes, read the relevant project docs:
+
+- [Client Work Log MVP Product Spec](docs/Client%20Work%20Log%20MVP%20Product%20Spec.md) defines the users, MVP goals and scope, expected workflows, report contents, and quality requirements.
+- [Client Work Log UI and API Design](docs/Client%20Work%20Log%20UI%20and%20API%20Design.md) describes the screens, UI behavior, architecture, data model, API, and proposed technology choices.
+
+These are draft v0.1 documents. Check them out before starting related work, and use them to preserve the intended product behavior—especially fast work logging, private notes excluded from reports, and in-progress work included in reports. Keep changes within the MVP scope. If the documents conflict or an implementation decision would materially change the documented product, call out the discrepancy rather than silently choosing a direction.
