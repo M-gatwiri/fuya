@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { forgotSchema, resetSchema } from "@/schemas/auth";
+import { forgotSchema, minimumPasswordLength, resetSchema } from "@/schemas/auth";
 import { ApiError, requestJson } from "@/lib/api";
 
 const resetFields = resetSchema.pick({ password: true })
@@ -66,7 +66,7 @@ export function ResetForm() {
         setError("root", { message: message(error) });
       }
     })}>
-      <p className="text-sm text-muted-foreground">Use at least 15 characters, up to 72 UTF-8 bytes.</p>
+      <p className="text-sm text-muted-foreground">Use at least {minimumPasswordLength} characters, up to 72 UTF-8 bytes.</p>
       {(["password", "confirm"] as const).map(key => (
         <label key={key} className="grid gap-2 text-sm font-medium">
           {key === "password" ? "New password" : "Confirm new password"}

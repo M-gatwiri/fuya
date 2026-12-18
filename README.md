@@ -11,7 +11,9 @@
 
 Use Node 24. Set a private `AUTH_SECRET` in `.env` for local development and a separate value in each deployment. To generate one, run `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Keep the value stable to preserve sessions.
 
-Run `npm run setup:account` in an interactive terminal after migrating the database. Enter your name, email and password when prompted. Password input is hidden. Use at least 15 characters and at most 72 UTF-8 bytes. Setup refuses to overwrite an existing account.
+Run `npm run setup:account` in an interactive terminal after migrating the database. Enter your name, email and password when prompted. Password input is hidden. Use at least 8 characters and at most 72 UTF-8 bytes. Setup refuses to overwrite an existing account.
+
+To replace the single account's sign-in details, run `npm run setup:account -- --replace` from a trusted terminal with database access. Enter the current email, then the desired name, email and new password. You can reuse the same email. The account ID, business profile, clients, entries and reports are preserved. Existing sessions and reset links become invalid. This administrative command uses database access and does not require the old password.
 
 Run `npm run dev` and open [Sign in](http://localhost:3000/login). Sessions last up to 12 hours between renewals. Sign out from Home.
 

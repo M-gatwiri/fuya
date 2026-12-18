@@ -19,3 +19,13 @@ export function insertFirstAccount(data: {name: string; email: string; passwordH
     return true;
   }, { isolationLevel: "Serializable" });
 }
+
+export function replaceAccount(currentEmail: string, data: { name: string; email: string; passwordHash: string }) {
+  return db.$transaction(async tx => {
+    const user = await tx.user.findUnique({ where: { email: currentEmail }, select: { id: true } });
+    if (!user || await tx.user.count() !== 1) return false;
+    await tx.user.update({ where: { id: user.id }, data });
+    await tx.passwordResetToken.deleteMany({ where: { userId: user.id } });
+    return true;
+  }, { isolationLevel: "Serializable" });
+}
