@@ -1,7 +1,11 @@
 import "server-only";
 import { monthlyCounts } from "@/server/modules/entries";
 import type { ClientFields, ClientPatch } from "@/schemas/clients";
-import { changeClient, findClient, findClients, insertClient } from "./clients.repository";
+import { changeClient, findClient, findClients, findWorkClients, insertClient } from "./clients.repository";
+
+export function getWorkClients(userId: string, clientId?: string) {
+  return findWorkClients(userId, clientId);
+}
 
 export async function listClients(userId: string, archived = false, search = "") {
   const clients = await findClients(userId, archived, search.trim());

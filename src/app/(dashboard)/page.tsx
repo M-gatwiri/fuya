@@ -2,6 +2,7 @@ import { PageHeading } from "@/components/layout/page-heading";
 import { Card, CardHeader, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { WorkList } from "@/components/entries/work-list";
 
 export default function Home() {
   return (
@@ -18,12 +19,7 @@ export default function Home() {
           </Button>
         </CardFooter>
       </Card>
-      <Card>
-        <CardHeader>
-          <h2 className="text-xl font-semibold">Recent work</h2>
-          <CardDescription className="text-base">Your latest work entries will appear here, grouped by date.</CardDescription>
-        </CardHeader>
-      </Card>
+      <WorkList />
     </>
   );
 }

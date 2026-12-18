@@ -5,6 +5,8 @@ import { getProfile } from "@/server/modules/profile";
 import { Logout } from "@/components/auth";
 import { Brand } from "@/components/layout/brand";
 import { Navigation } from "@/components/layout/navigation";
+import { QueryProvider } from "@/providers/query-provider";
+import { AddWork } from "@/components/entries/add-work";
 import Loading from "@/app/loading";
 
 
@@ -29,7 +31,12 @@ async function Workspace({ children }: Props) {
           <Logout />
         </div>
       </aside>
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-5 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] md:p-12 lg:p-20">{children}</main>
+      <QueryProvider>
+        <main className="mx-auto w-full max-w-6xl space-y-6 px-5 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] md:p-12 lg:p-20">
+          <AddWork />
+          {children}
+        </main>
+      </QueryProvider>
     </div>
   );
 }

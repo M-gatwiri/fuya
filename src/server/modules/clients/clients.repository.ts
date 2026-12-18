@@ -3,6 +3,10 @@ import { db } from "@/server/lib/db";
 import type { ClientFields } from "@/schemas/clients";
 
 const summary = { id: true, name: true, website: true, archivedAt: true, reportDay: true };
+
+export function findWorkClients(userId: string, id?: string) {
+  return db.client.findMany({ where: { userId, id }, select: { id: true, name: true, archivedAt: true } });
+}
 const details = { ...summary, contactName: true, phone: true, email: true, address: true, notes: true };
 
 export function findClients(userId: string, archived: boolean, search: string) {

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useClient, useSaveClient } from "@/hooks/use-clients";
 import { ClientForm } from "./client-form";
+import { WorkList } from "@/components/entries/work-list";
 
 export function ClientDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -72,6 +73,7 @@ export function ClientDetails({ params }: { params: Promise<{ id: string }> }) {
         }}>{save.isPending ? "Saving…" : archived ? "Restore client" : "Archive client"}</Button>
       </div>
       {save.isError && <p role="alert" className="text-destructive">{save.error.message}</p>}
+      <WorkList clientId={id} />
       {editing && <ClientForm client={client} onClose={() => setEditing(false)}
         onSaved={() => { setEditing(false); setNotice("Changes saved."); }} />}
     </>
