@@ -1,10 +1,23 @@
-import { auth } from "@/server/lib/auth";
+import { failure, withAccount } from "@/server/lib/api";
+import { getProfile, saveProfile } from "@/server/modules/profile";
+import { profilePatch } from "@/schemas/profile";
 
-export async function GET() {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return Response.json({ error: { code: "unauthorized", message: "Please sign in." } }, { status: 401 });
+const missing = () => failure(404, "not_found", "Profile not found.");
+
+export const GET = withAccount(async id => {
+  const profile = await getProfile(id);
+  return profile ? Response.json(profile) : missing();
+});
+
+export const PATCH = withAccount(async (id, request) => {
+  const input = profilePatch.safeParse(await request.json().catch(() => null));
+  if (!input.success) {
+    const issue = input.error.issues[0];
+    return failure(400, "validation_failed", issue.message, issue.path[0]?.toString());
   }
-  const { id, email, name } = session.user;
-  return Response.json({ id, email, name });
-}
+  const profile = await saveProfile(id, input.data);
+  if (profile === "password_required") {
+    return failure(400, "validation_failed", "Check your current password.", "currentPassword");
+  }
+  return profile ? Response.json(profile) : missing();
+});

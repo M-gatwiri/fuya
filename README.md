@@ -15,6 +15,12 @@ Run `npm run setup:account` in an interactive terminal after migrating the datab
 
 Run `npm run dev` and open [Sign in](http://localhost:3000/login). Sessions last up to 12 hours between renewals. Sign out from Home.
 
+## Business profile
+
+Sign in and open Settings to edit the report contact details. Changing the email changes the login address and requires the current password.
+
+For logos, create a private Vercel Blob store and set its server-side `BLOB_READ_WRITE_TOKEN` in `.env` and the deployment environment. Restart the dev server after configuration. Contact details work independently of storage.
+
 ## Getting Started
 
 First, run the development server:
