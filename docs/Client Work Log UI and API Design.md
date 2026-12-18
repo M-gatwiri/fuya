@@ -115,25 +115,33 @@ The app is a modular monolith: one Next.js deployment, split into feature module
 
 ```
 src/
-  app/                  routing only: pages, layouts, API route handlers
-  modules/
-    auth/
-    profile/
-    clients/
-    entries/
-      ui/               React components and hooks
-      server/
-        service.ts      business rules and ownership checks
-        repository.ts   database queries
-      schema.ts         Zod schemas and types, shared by UI and server
-      index.ts          public exports safe for the browser
-      server.ts         public exports for server code
-    reports/            same shape, plus pdf/
-  shared/               Prisma client, UI kit, errors, utilities
+  app/                  pages, layouts and API route handlers
+  components/           UI primitives, layout and feature components
+  hooks/                React and query hooks
+  lib/                  browser utilities and API client
+  providers/            React providers
+  schemas/              shared Zod schemas
+  types/                shared types
+  constants/            application constants
+  server/
+    lib/                database client and Auth.js configuration
+    modules/
+      auth/
+        auth.service.ts
+        auth.repository.ts
+        index.ts        public server exports
+      profile/
+      clients/
+      entries/
+      reports/          includes server-side PDF generation
+tests/
+  unit/                 mirrors src/, e.g. server/modules/auth/auth.service.test.ts
+  integration/          tests across modules or external services
+  e2e/                  browser workflows
 prisma/schema.prisma    all models in one file
 ```
 
-Every module has the same shape as `entries`.
+Create folders as needed. Keep tests, fixtures and mocks outside src/. Run npm test for test type checking and Vitest unit and integration suites. Reserve e2e for a separate browser runner.
 
 ### Layers
 
@@ -148,8 +156,8 @@ A request moves one way: route handler, then service, then repository, then data
 
 ### Rules
 
-- A module uses another only through its `index.ts` or `server.ts`. For example, `reports` asks the `entries` service for data and never queries its table.
-- `shared` never imports from a module.
+- A module uses another only through its `index.ts`. For example, `reports` asks the `entries` service for data and never queries its table.
+- Shared schemas, constants and types must remain safe for both browser and server code. Frontend components and hooks must never import from `src/server`.
 - Server pages read through services. Browser changes go through API routes. The MVP does not use Server Actions, so there is one way to write data.
 - Server files import `server-only`, so the build fails if browser code pulls them in.
 - ESLint import rules enforce the module boundaries, and the check runs before every deployment.

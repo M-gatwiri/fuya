@@ -24,3 +24,9 @@ Before making product or implementation changes, read the relevant project docs:
 - [Client Work Log UI and API Design](docs/Client%20Work%20Log%20UI%20and%20API%20Design.md) describes the screens, UI behavior, architecture, data model, API, and proposed technology choices.
 
 These are draft v0.1 documents. Check them out before starting related work, and use them to preserve the intended product behavior—especially fast work logging, private notes excluded from reports, and in-progress work included in reports. Keep changes within the MVP scope. If the documents conflict or an implementation decision would materially change the documented product, call out the discrepancy rather than silently choosing a direction.
+
+## Source and test layout
+
+Keep routing in `src/app`, UI in `src/components`, React hooks in `src/hooks`, and browser utilities in `src/lib`. Put shared validation in `src/schemas`. Create folders as needed.
+Keep server infrastructure in `src/server/lib` and business logic in `src/server/modules/<feature>`. Use feature-prefixed service and repository files with public exports in `index.ts`. Browser code must never import server code.
+Keep tests and test support files under the repository-level `tests/` directory. Mirror source paths under `tests/unit/`, use `tests/integration/` for integration tests and reserve `tests/e2e/` for browser flows. Run `npm test` separately from the application build.

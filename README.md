@@ -1,4 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Client Work Log
+
+## Database setup
+
+1. Run `npm ci` from the folder containing `package.json`. This also generates the Prisma client.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL` to your Neon development branch's pooled connection string. Keep the TLS parameters supplied by Neon.
+3. Optionally set `DIRECT_URL` to the direct connection string for the same branch and database. Prisma CLI commands fall back to `DATABASE_URL`. Keep both values server-side.
+4. Run `npx prisma validate`. Verify the target is an empty development database before running `npx prisma migrate deploy` for the first time. Check the result with `npx prisma migrate status`.
+
+## First sign-in
+
+Use Node 24. Set a private `AUTH_SECRET` in `.env` for local development and a separate value in each deployment. To generate one, run `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Keep the value stable to preserve sessions.
+
+Run `npm run setup:account` in an interactive terminal after migrating the database. Enter your name, email and password when prompted. Password input is hidden. Use at least 15 characters and at most 72 UTF-8 bytes. Setup refuses to overwrite an existing account.
+
+Run `npm run dev` and open [Sign in](http://localhost:3000/login). Sessions last up to 12 hours between renewals. Sign out from Home.
 
 ## Getting Started
 
