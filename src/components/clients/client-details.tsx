@@ -41,9 +41,12 @@ export function ClientDetails({ params }: { params: Promise<{ id: string }> }) {
           {archived && <p className="text-sm font-medium text-muted-foreground">Archived</p>}
           <h1 className="text-3xl font-bold tracking-tight wrap-anywhere">{client.name}</h1>
         </div>
-        <Button disabled={save.isPending} onClick={() => { save.reset(); setEditing(true); }}>
-          <Pencil aria-hidden="true" /> Edit client
-        </Button>
+        <div className="flex gap-2">
+          <Button asChild variant="outline"><Link href={`/clients/${id}/report`}>Report</Link></Button>
+          <Button disabled={save.isPending} onClick={() => { save.reset(); setEditing(true); }}>
+            <Pencil aria-hidden="true" /> Edit client
+          </Button>
+        </div>
       </div>
       {notice && <p role="status" className="text-sm text-primary">{notice}</p>}
       <Card>

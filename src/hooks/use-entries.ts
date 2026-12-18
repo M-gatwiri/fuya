@@ -26,6 +26,7 @@ export function useChangeEntry() {
       }),
     onSuccess: () => Promise.all([
       cache.invalidateQueries({ queryKey: ["entries"] }),
+      cache.invalidateQueries({ queryKey: ["reports"] }),
       cache.invalidateQueries({ queryKey: ["clients", "list"] }),
     ]),
   });
