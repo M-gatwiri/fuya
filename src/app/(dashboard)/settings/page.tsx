@@ -2,18 +2,14 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/server/lib/auth";
 import { getProfile, logoConfigured } from "@/server/modules/profile";
-import { PageHeading } from "@/components/layout/page-heading";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { LogoForm } from "@/components/settings/logo-form";
 
 export default function Settings() {
   return (
-    <>
-      <PageHeading title="Settings" />
-      <Suspense fallback={<p role="status">Loading profile…</p>}>
-        <Profile />
-      </Suspense>
-    </>
+    <Suspense fallback={<p role="status">Loading profile…</p>}>
+      <Profile />
+    </Suspense>
   );
 }
 
@@ -24,9 +20,9 @@ async function Profile() {
   if (!profile) return <p role="alert">Account unavailable. Sign out and sign in again.</p>;
   const { name, email, phone, businessName, address, website, hours } = profile;
   return (
-    <>
+    <div className="max-w-4xl space-y-6">
       <LogoForm enabled={logoConfigured()} hasLogo={Boolean(profile.logoUrl)} />
       <ProfileForm initial={{ name, email, phone, businessName, address, website, hours }} />
-    </>
+    </div>
   );
 }

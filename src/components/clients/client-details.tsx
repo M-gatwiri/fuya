@@ -39,7 +39,7 @@ export function ClientDetails({ params }: { params: Promise<{ id: string }> }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           {archived && <p className="text-sm font-medium text-muted-foreground">Archived</p>}
-          <h1 className="text-3xl font-bold tracking-tight wrap-anywhere">{client.name}</h1>
+          <h2 className="text-2xl font-bold tracking-tight wrap-anywhere">{client.name}</h2>
         </div>
         <div className="flex gap-2">
           <Button asChild variant="outline"><Link href={`/clients/${id}/report`}>Report</Link></Button>

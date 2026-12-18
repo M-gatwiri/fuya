@@ -14,7 +14,7 @@ const items = [
 export function Navigation() {
   const path = usePathname();
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 flex gap-1.5 border-t bg-card px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:static md:mt-12 md:flex-col md:border-0 md:p-0">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 flex gap-1.5 border-t bg-card px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:static md:flex-col md:border-0 md:px-5 md:py-6">
       {items.map(({ href, label, icon: Icon }) => {
         const current = path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
         return (

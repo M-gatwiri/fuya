@@ -1,4 +1,3 @@
-import { PageHeading } from "@/components/layout/page-heading";
 import { Card, CardHeader, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -7,7 +6,6 @@ import { WorkList } from "@/components/entries/work-list";
 export default function Home() {
   return (
     <>
-      <PageHeading title="Home" />
       <Card>
         <CardHeader>
           <h2 className="text-xl font-semibold">Reports due soon</h2>

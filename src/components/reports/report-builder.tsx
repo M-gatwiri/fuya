@@ -32,7 +32,6 @@ function Builder({ clientId }: { clientId: string }) {
       <Link href={`/clients/${clientId}`} className="inline-flex items-center gap-2 text-sm text-primary">
         <ArrowLeft className="size-4" /> Back to client
       </Link>
-      <h1 className="text-3xl font-bold tracking-tight">Report builder</h1>
       {query.isPending ? <p role="status">Loading report…</p>
         : query.isError ? <p role="alert">{query.error.message} <Button variant="link" onClick={() => query.refetch()}>Retry</Button></p>
         : <Editor key={query.data.id} report={query.data} changePeriod={setPeriod} />}

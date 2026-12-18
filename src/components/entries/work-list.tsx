@@ -24,7 +24,7 @@ export function WorkList({ clientId, filters }: Props) {
   }
 
   return (
-    <Card className="gap-3 px-5 sm:px-7">
+    <Card className="gap-3 px-6">
       <h2 className="text-xl font-semibold">{clientId ? "Work history" : "Recent work"}</h2>
       {notice && <p role="status" className="text-sm text-primary">{notice}</p>}
       {change.isError && <p role="alert" className="text-destructive">{change.error.message}</p>}

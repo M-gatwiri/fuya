@@ -42,6 +42,12 @@ export function LoginForm() {
   </form>;
 }
 
-export function Logout() {
-  return <Button variant="ghost" className="text-primary md:-ml-3" onClick={() => signOut({ redirectTo: "/login" })}><LogOut aria-hidden="true" />Sign out</Button>;
+export function Logout({ compact = false }: { compact?: boolean }) {
+  return (
+    <Button variant="ghost" size={compact ? "icon" : "default"} aria-label="Sign out"
+      className="text-primary md:-ml-3" onClick={() => signOut({ redirectTo: "/login" })}>
+      <LogOut aria-hidden="true" />
+      {!compact && "Sign out"}
+    </Button>
+  );
 }
