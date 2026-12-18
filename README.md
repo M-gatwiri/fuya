@@ -21,6 +21,12 @@ Sign in and open Settings to edit the report contact details. Changing the email
 
 For logos, create a private Vercel Blob store and set its server-side `BLOB_READ_WRITE_TOKEN` in `.env` and the deployment environment. Restart the dev server after configuration. Contact details work independently of storage.
 
+## Password recovery
+
+Set APP_URL to the canonical application origin, EMAIL_FROM to a verified Resend sender and RESEND_API_KEY to a server-only API key. Use HTTPS in production. For local testing use http://localhost:3000. Restart the server after changing these values. Disable click tracking on the sending domain so reset links are delivered directly.
+
+Open /login/forgot to request a link. Links expire after 30 minutes. Each account can request one email per minute. Changing the password invalidates prior sessions and pending links. If email is unconfigured the request returns a service-unavailable message.
+
 ## Getting Started
 
 First, run the development server:

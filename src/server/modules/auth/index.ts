@@ -1,2 +1,3 @@
 import "server-only";
-export { authenticate, setupAccount } from "./auth.service";
+export { authenticate, setupAccount, authorizeSession, sessionIsCurrent } from "./auth.service";
+export { recoveryConfig, requestReset, resetPassword } from "./recovery.service";

@@ -13,3 +13,9 @@ export const account = credentials.extend({
   password: credentials.shape.password.refine(value => value.length >= 15,
     "Use at least 15 characters."),
 });
+
+export const forgotSchema = credentials.pick({ email: true });
+export const resetSchema = z.strictObject({
+  token: z.string().regex(/^[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{43}$/),
+  password: account.shape.password,
+});

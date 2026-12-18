@@ -1,18 +1,38 @@
 import "server-only";
 import { compare, hash } from "bcryptjs";
 import { account, credentials } from "@/schemas/auth";
-import { findAccount, insertFirstAccount } from "./auth.repository";
+import { createHash } from "node:crypto";
+import { findAccount, findSessionAccount, insertFirstAccount } from "./auth.repository";
 
 // Keep the password comparison cost for unknown email addresses.
 const dummyHash = "$2b$12$" + ".".repeat(53);
 
-export async function authenticate(input: unknown) {
+async function verify(input: unknown) {
   const parsed = credentials.safeParse(input);
   if (!parsed.success) return null;
   const user = await findAccount(parsed.data.email);
   const valid = await compare(parsed.data.password, user?.passwordHash ?? dummyHash);
   if (!valid || !user) return null;
-  return { id: user.id, email: user.email, name: user.name };
+  return user;
+}
+
+export async function authenticate(input: unknown) {
+  const user = await verify(input);
+  return user ? { id: user.id, email: user.email, name: user.name } : null;
+}
+
+const version = (hash: string) => createHash("sha256").update(hash).digest("hex");
+
+export async function authorizeSession(input: unknown) {
+  const user = await verify(input);
+  if (!user) return null;
+  return { id: user.id, email: user.email, name: user.name, passwordVersion: version(user.passwordHash) };
+}
+
+export async function sessionIsCurrent(id: string, passwordVersion: unknown) {
+  if (typeof passwordVersion !== "string") return false;
+  const user = await findSessionAccount(id);
+  return !!user && version(user.passwordHash) === passwordVersion;
 }
 
 export async function setupAccount(input: unknown) {

@@ -2,10 +2,10 @@ import "server-only";
 import { io } from "next/cache";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { authenticate } from "@/server/modules/auth";
+import { authorizeSession, sessionIsCurrent } from "@/server/modules/auth";
 
 export const { auth: readSession, handlers } = NextAuth({
-  providers: [Credentials({ authorize: authenticate })],
+  providers: [Credentials({ authorize: authorizeSession })],
   pages: { signIn: "/login" },
   // Localhost cookies are shared across ports, including other Auth.js apps.
   cookies: process.env.NODE_ENV === "development"
@@ -13,6 +13,14 @@ export const { auth: readSession, handlers } = NextAuth({
     : undefined,
   session: { strategy: "jwt", maxAge: 60 * 60 * 12 },
   callbacks: {
+    async jwt({ token, user }) {
+      if (user && "passwordVersion" in user) {
+        token.passwordVersion = user.passwordVersion;
+      } else if (!token.sub || !await sessionIsCurrent(token.sub, token.passwordVersion)) {
+        return null;
+      }
+      return token;
+    },
     session({ session, token }) {
       if (!token.sub) throw new Error("Missing account ID");
       session.user.id = token.sub;

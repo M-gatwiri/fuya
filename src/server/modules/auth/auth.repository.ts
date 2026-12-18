@@ -1,6 +1,10 @@
 import "server-only";
 import { db } from "@/server/lib/db";
 
+export function findSessionAccount(id: string) {
+  return db.user.findUnique({ where: { id }, select: { passwordHash: true } });
+}
+
 export function findAccount(email: string) {
   return db.user.findUnique({
     where: { email },

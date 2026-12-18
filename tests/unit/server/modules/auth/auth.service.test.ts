@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { authenticate, setupAccount } from "@/server/modules/auth";
+import { authenticate, setupAccount } from "@/server/modules/auth/auth.service";
 import { findAccount, insertFirstAccount } from "@/server/modules/auth/auth.repository";
 
 vi.mock("server-only", () => ({}));

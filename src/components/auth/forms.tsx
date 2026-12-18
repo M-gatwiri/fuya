@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LogOut } from "lucide-react";
+import Link from "next/link";
 import { signIn, signOut } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -35,6 +36,7 @@ export function LoginForm() {
       <Input className="h-11 text-base font-normal" aria-invalid={!!errors.password} type="password" autoComplete="current-password" required {...register("password")} />
       <small className="text-sm font-normal text-destructive empty:hidden" role="alert">{errors.password?.message}</small>
     </label>
+    <Link className="block text-right text-sm font-medium text-primary hover:underline" href="/login/forgot">Forgot password?</Link>
     <small className="text-sm font-normal text-destructive empty:hidden" role="alert">{errors.root?.message}</small>
     <Button type="submit" className="h-11 w-full text-base" disabled={isSubmitting}>{isSubmitting ? "Signing in…" : "Sign in"}</Button>
   </form>;
