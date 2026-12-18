@@ -28,6 +28,7 @@ function rememberedChoices() {
 
 type Props = {
   clientId?: string;
+  initialDate?: string;
   entry?: Entry;
   onClose: () => void;
   onSaved: () => void;
@@ -36,7 +37,7 @@ type Props = {
 const control = "w-full rounded-md border border-input bg-card px-3 py-2 text-base font-normal focus-visible:outline-ring";
 const label = "grid gap-1.5 text-sm font-medium";
 
-export function EntryPanel({ clientId, entry, onClose, onSaved }: Props) {
+export function EntryPanel({ clientId, initialDate, entry, onClose, onSaved }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useClients("", false);
   const change = useChangeEntry();
@@ -47,7 +48,7 @@ export function EntryPanel({ clientId, entry, onClose, onSaved }: Props) {
     resolver: zodResolver(entryFields),
     defaultValues: {
       clientId: entry?.clientId ?? clientId ?? "",
-      workDate: entry?.workDate ?? today,
+      workDate: entry?.workDate ?? initialDate ?? today,
       category: entry?.category ?? "blog",
       description: entry?.description ?? "",
       status: entry?.status ?? "done",

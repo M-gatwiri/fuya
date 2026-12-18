@@ -9,8 +9,10 @@ import { useEntries, useChangeEntry } from "@/hooks/use-entries";
 import { categories, type Entry } from "@/schemas/entries";
 import { EntryPanel } from "./entry-panel";
 
-export function WorkList({ clientId }: { clientId?: string }) {
-  const list = useEntries(clientId);
+type Props = { clientId?: string; filters?: { from: string; to: string; q?: string } };
+
+export function WorkList({ clientId, filters }: Props) {
+  const list = useEntries(clientId, filters);
   const change = useChangeEntry();
   const [editing, setEditing] = useState<Entry>();
   const [notice, setNotice] = useState("");
@@ -28,7 +30,7 @@ export function WorkList({ clientId }: { clientId?: string }) {
       {change.isError && <p role="alert" className="text-destructive">{change.error.message}</p>}
       {list.isPending ? <p role="status">Loading work…</p>
         : list.isError ? <p role="alert">{list.error.message} <Button variant="link" onClick={() => list.refetch()}>Retry</Button></p>
-        : !list.data.length ? <p className="text-muted-foreground">No work logged yet. Use Add work to record your first entry.</p>
+        : !list.data.length ? <p className="text-muted-foreground">{filters ? "No work matches the selected dates and filters." : "No work logged yet. Use Add work to record your first entry."}</p>
         : list.data.map((entry, index, rows) => (
           <div key={entry.id}>
             {entry.workDate !== rows[index - 1]?.workDate && (

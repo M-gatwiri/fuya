@@ -4,10 +4,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { requestJson } from "@/lib/api";
 import type { Entry, EntryFields } from "@/schemas/entries";
 
-export function useEntries(clientId?: string) {
-  const params = clientId ? new URLSearchParams({ clientId }) : new URLSearchParams({ limit: "10" });
+export function useEntries(clientId?: string, filters: { from?: string; to?: string; q?: string } = {}) {
+  const params = clientId ? new URLSearchParams({ clientId, ...filters }) : new URLSearchParams({ limit: "10" });
   return useQuery({
-    queryKey: ["entries", clientId ?? "recent"],
+    queryKey: ["entries", clientId ?? "recent", filters],
     queryFn: ({ signal }) => requestJson<Entry[]>(`/api/entries?${params}`, { signal }),
   });
 }
