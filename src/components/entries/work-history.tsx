@@ -39,14 +39,21 @@ export function WorkHistory({ clientId, archived }: { clientId: string; archived
 
   return (
     <>
-      <Card className="grid items-start gap-6 px-4 sm:px-6 lg:grid-cols-[auto_1fr] lg:gap-10">
-        <div className="mx-auto">
+      <Card className="grid items-start gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,32%)] lg:gap-8">
+        <div className="min-w-0">
           <Calendar mode="single" weekStartsOn={1} showOutsideDays={false}
             month={month} onMonthChange={showMonth} selected={selected} onSelect={selectDay}
-            className="bg-card p-0 [--cell-size:min(10vw,2.6rem)]"
+            className="w-full bg-card p-0 [--cell-size:2.25rem]"
+            classNames={{
+              day: "group/day relative flex-1 p-0 text-center",
+              day_button: "h-10 min-w-0 w-full aspect-auto sm:h-12",
+              caption_label: "text-lg font-semibold",
+              weekday: "flex-1 text-sm font-medium text-muted-foreground",
+              week: "mt-1 flex w-full border-t border-border/60 pt-1",
+            }}
             modifiers={{ logged: date => days.has(workDate(date)) }}
             modifiersClassNames={{
-              logged: "relative after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-primary data-[selected=true]:after:bg-primary-foreground",
+              logged: "relative after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:size-1.5 after:-translate-x-1/2 after:rounded-full after:bg-primary data-[selected=true]:after:bg-primary-foreground",
             }}
             labels={{
               labelDayButton: date => format(date, "EEEE, d MMMM yyyy") +
@@ -61,14 +68,14 @@ export function WorkHistory({ clientId, archived }: { clientId: string; archived
             <Button variant="link" size="sm" onClick={() => showMonth(new Date())}>This month</Button>
           </div>
         </div>
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0 space-y-4 lg:border-l lg:pl-6">
           <h2 className="text-xl font-semibold">Work calendar</h2>
           <label className="grid gap-2 text-sm font-medium">
             Search work
             <Input type="search" placeholder="Title, description, keyword or URL" value={search}
               maxLength={254} onChange={event => setSearch(event.target.value)} />
           </label>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
             {(["from", "to"] as const).map(key => (
               <label key={key} className="grid min-w-0 gap-2 text-sm font-medium">
                 {key === "from" ? "From" : "To"}

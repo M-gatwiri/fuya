@@ -1,30 +1,28 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { Logout } from "@/components/auth";
-import { AddWork } from "@/components/entries/add-work";
 
-function pageTitle(path: string) {
-  if (path === "/") return "Home";
-  if (path === "/settings") return "Settings";
-  if (path === "/clients") return "Clients";
-  if (path.endsWith("/report")) return "Report builder";
-  if (path.startsWith("/clients/")) return "Client details";
-  return "Fuya";
-}
+type Props = {
+  title: string;
+  action?: React.ReactNode;
+  leading?: React.ReactNode;
+  children: React.ReactNode;
+};
 
-export function PageHeader() {
-  const path = usePathname();
-
+export function DashboardPage({ title, leading, action, children }: Props) {
   return (
-    <header className="flex min-h-16 items-center gap-2 border-b bg-card px-4 md:h-20 md:px-8 lg:px-10">
-      <h1 className="min-w-0 flex-1 text-xl leading-tight font-bold tracking-tight md:text-2xl">
-        {pageTitle(path)}
-      </h1>
-      <AddWork key={path} />
-      <div className="md:hidden">
-        <Logout compact />
-      </div>
-    </header>
+    <div className="min-w-0">
+      <header className="flex min-h-16 items-center gap-2 border-b bg-card px-4 md:h-20 md:px-8 lg:px-10">
+        {leading}
+        <h1 title={title} className="min-w-0 flex-1 truncate text-xl leading-tight font-bold tracking-tight md:text-2xl">
+          {title}
+        </h1>
+        {action}
+        <div className="md:hidden">
+          <Logout compact />
+        </div>
+      </header>
+      <main className="space-y-6 px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-8 md:py-8 lg:px-10">
+        {children}
+      </main>
+    </div>
   );
 }

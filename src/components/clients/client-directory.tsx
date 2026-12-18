@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { DashboardPage } from "@/components/layout/page-header";
 import { Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,9 +18,10 @@ export function ClientDirectory() {
   const list = useClients(search.trim(), archived);
 
   return (
-    <>
+    <DashboardPage title="Clients" action={
+      <Button onClick={() => setAdding(true)}><Plus aria-hidden="true" /> Add client</Button>
+    }>
       <div className="flex flex-wrap items-center justify-between gap-4">
-
         <label className="relative w-full sm:max-w-sm">
           <Search className="absolute top-3 left-3 size-4 text-muted-foreground" aria-hidden="true" />
           <Input type="search" aria-label="Search clients" placeholder="Search clients, contacts or websites"
@@ -31,7 +33,6 @@ export function ClientDirectory() {
             onChange={event => { setArchived(event.target.checked); setNotice(""); }} />
           Show archived only
         </label>
-        <Button onClick={() => setAdding(true)}><Plus aria-hidden="true" /> Add client</Button>
       </div>
       {notice && <p role="status" className="text-sm text-primary">{notice}</p>}
       <Card className="overflow-hidden py-0">
@@ -73,6 +74,6 @@ export function ClientDirectory() {
         setArchived(false);
         setNotice(`${client.name} added.`);
       }} />}
-    </>
+    </DashboardPage>
   );
 }

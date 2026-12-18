@@ -34,8 +34,8 @@ type Props = {
   onSaved: () => void;
 };
 
-const control = "w-full rounded-md border border-input bg-card px-3 py-2 text-base font-normal focus-visible:outline-ring";
-const label = "grid gap-1.5 text-sm font-medium";
+const control = "w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-base font-normal focus-visible:outline-ring";
+const label = "grid min-w-0 content-start gap-1.5 text-sm font-medium";
 
 export function EntryPanel({ clientId, initialDate, entry, onClose, onSaved }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -108,9 +108,9 @@ export function EntryPanel({ clientId, initialDate, entry, onClose, onSaved }: P
 
   return (
     <dialog ref={dialog} aria-labelledby="work-heading"
-      className="ml-auto h-dvh max-h-dvh w-full max-w-full bg-card text-foreground shadow-xl backdrop:bg-black/40 sm:max-w-xl"
+      className="m-auto h-dvh max-h-dvh w-full max-w-full overscroll-contain bg-card text-foreground shadow-2xl backdrop:bg-black/40 sm:h-auto sm:max-h-[92dvh] sm:w-[94vw] sm:max-w-4xl sm:rounded-2xl"
       onCancel={event => { event.preventDefault(); if (!isSubmitting) onClose(); }}>
-      <div className="flex items-center justify-between border-b px-5 py-4">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-card px-5 py-4 sm:px-8">
         <h2 id="work-heading" className="text-xl font-semibold">{entry ? "Edit work" : "Add work"}</h2>
         <Button variant="ghost" size="icon" disabled={isSubmitting} aria-label="Close" onClick={onClose}><X /></Button>
       </div>
@@ -123,45 +123,47 @@ export function EntryPanel({ clientId, initialDate, entry, onClose, onSaved }: P
           </div>
         ) : (
           <form noValidate onSubmit={submit}>
-            <fieldset className="grid gap-5 p-5" disabled={isSubmitting}>
-              <label className={label}>Client
-                <select className={control} required {...register("clientId")}>
-                  <option value="">Choose a client</option>
-                  {currentMissing && <option value={entry.clientId}>{entry.clientName} (archived)</option>}
-                  {list.data.map(client => <option key={client.id} value={client.id}>{client.name}</option>)}
-                </select>
-                {error("clientId")}
-              </label>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className={label}>Date
-                  <Input type="date" max={today} required {...register("workDate")} />
-                  {error("workDate")}
-                </label>
-                <label className={label}>Category
-                  <select className={control} {...register("category", {
-                    onChange: event => {
-                      if (event.target.value !== "blog") {
-                        setValue("url", "");
-                        setValue("keyword", "");
-                      }
-                    },
-                  })}>
-                    {categoryKeys.map(key => <option key={key} value={key}>{categories[key]}</option>)}
+            <fieldset className="grid min-w-0 gap-5 p-5 sm:px-8 sm:py-6" disabled={isSubmitting}>
+              <div className="grid gap-4 md:grid-cols-[1fr_1.5fr]">
+                <label className={label}>Client
+                  <select className={control + " h-10"} required {...register("clientId")}>
+                    <option value="">Choose a client</option>
+                    {currentMissing && <option value={entry.clientId}>{entry.clientName} (archived)</option>}
+                    {list.data.map(client => <option key={client.id} value={client.id}>{client.name}</option>)}
                   </select>
-                  {error("category")}
+                  {error("clientId")}
                 </label>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className={label}>Date
+                    <Input className="h-10" type="date" max={today} required {...register("workDate")} />
+                    {error("workDate")}
+                  </label>
+                  <label className={label}>Category
+                    <select className={control + " h-10"} {...register("category", {
+                      onChange: event => {
+                        if (event.target.value !== "blog") {
+                          setValue("url", "");
+                          setValue("keyword", "");
+                        }
+                      },
+                    })}>
+                      {categoryKeys.map(key => <option key={key} value={key}>{categories[key]}</option>)}
+                    </select>
+                    {error("category")}
+                  </label>
+                </div>
               </div>
               <label className={label}>Description
-                <textarea required rows={3} className={control} placeholder="What did you work on?" {...register("description")} />
+                <textarea required rows={4} className={control} placeholder="What did you work on?" {...register("description")} />
                 {error("description")}
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className={label}>Title (optional)
-                  <Input {...register("title")} />
+                  <Input className="h-10" {...register("title")} />
                   {error("title")}
                 </label>
                 <label className={label}>Status
-                  <select className={control} {...register("status")}>
+                  <select className={control + " h-10"} {...register("status")}>
                     <option value="done">Done</option>
                     <option value="in_progress">In progress</option>
                   </select>
@@ -169,15 +171,17 @@ export function EntryPanel({ clientId, initialDate, entry, onClose, onSaved }: P
               </div>
               {category === "blog" && (
                 <>
-                  <label className={label}>Page URL
-                    <Input type="url" placeholder="https://example.com/article" {...register("url")} />
-                    {error("url")}
-                  </label>
-                  <label className={label}>Target keyword
-                    <Input {...register("keyword")} />
-                    {error("keyword")}
-                  </label>
-                  <fieldset className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className={label}>Page URL
+                      <Input className="h-10" type="url" placeholder="https://example.com/article" {...register("url")} />
+                      {error("url")}
+                    </label>
+                    <label className={label}>Target keyword
+                      <Input className="h-10" {...register("keyword")} />
+                      {error("keyword")}
+                    </label>
+                  </div>
+                  <fieldset className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
                     <legend className="mb-3 font-medium">Optimisations applied</legend>
                     {optimisationKeys.map(key => (
                       <label key={key} className="flex items-center gap-2">
@@ -194,7 +198,7 @@ export function EntryPanel({ clientId, initialDate, entry, onClose, onSaved }: P
                 {error("privateNote")}
               </label>
             </fieldset>
-            <div className="sticky bottom-0 flex flex-wrap justify-end gap-3 border-t bg-card p-4">
+            <div className="sticky bottom-0 flex flex-wrap justify-end gap-3 border-t bg-card p-4 sm:px-8">
               {notice && <p role="status" className="w-full text-sm text-primary">{notice}</p>}
               {error("root")}
               <Button disabled={isSubmitting} type="submit">{isSubmitting ? "Saving…" : "Save"}</Button>

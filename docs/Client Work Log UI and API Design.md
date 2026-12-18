@@ -6,7 +6,7 @@ This is the design for the MVP in the product spec: a desktop-first web app that
 
 ## UI principles
 
-- Logging work is one click away on every screen, through an **Add work** button.
+- Header actions depend on the page. Home and active client pages offer **Add work**. The client directory offers **Add client**. Settings and the report builder have no primary header action.
 - Forms show only what the chosen category needs.
 - Desktop uses a left sidebar (Home, Clients, Settings). Phones use a bottom bar.
 - One accent colour, plenty of white space and readable tables.
@@ -54,11 +54,13 @@ A searchable table with name, website, entries this month and report day. It has
     Website   Removed wrong product    Done        [edit]
 ```
 
+Show the client name and a compact row of email, phone and website links above the work calendar. Keep full contact details and private notes in **Edit client**. Place archive and restore controls below work history.
+
 A dot marks a day with work. Clicking a date shows only that day.
 
 ### Add or edit work
 
-A side panel on desktop and a full screen on phones.
+A wide, centered dialog on desktop and a full screen on phones.
 
 | Field | Behaviour |
 | --- | --- |

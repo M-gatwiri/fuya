@@ -1,3 +1,4 @@
+import { DashboardPage } from "@/components/layout/page-header";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/server/lib/auth";
@@ -7,9 +8,11 @@ import { LogoForm } from "@/components/settings/logo-form";
 
 export default function Settings() {
   return (
-    <Suspense fallback={<p role="status">Loading profile…</p>}>
-      <Profile />
-    </Suspense>
+    <DashboardPage title="Settings">
+      <Suspense fallback={<p role="status">Loading profile…</p>}>
+        <Profile />
+      </Suspense>
+    </DashboardPage>
   );
 }
 

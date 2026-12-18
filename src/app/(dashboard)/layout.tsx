@@ -5,7 +5,6 @@ import { getProfile } from "@/server/modules/profile";
 import { Logout } from "@/components/auth";
 import { Brand } from "@/components/layout/brand";
 import { Navigation } from "@/components/layout/navigation";
-import { PageHeader } from "@/components/layout/page-header";
 import { QueryProvider } from "@/providers/query-provider";
 import Loading from "@/app/loading";
 
@@ -32,14 +31,7 @@ async function Workspace({ children }: Props) {
           <Logout />
         </div>
       </aside>
-      <QueryProvider>
-        <div className="min-w-0">
-          <PageHeader />
-          <main className="space-y-6 px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-8 md:py-8 lg:px-10">
-            {children}
-          </main>
-        </div>
-      </QueryProvider>
+      <QueryProvider>{children}</QueryProvider>
     </div>
   );
 }
