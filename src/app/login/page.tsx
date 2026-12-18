@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+import { PageHeading } from "@/components/layout/page-heading";
 import { redirect } from "next/navigation";
 import { auth } from "@/server/lib/auth";
 import { LoginForm } from "@/components/auth";
@@ -15,9 +17,12 @@ export default function Login() {
 
 async function LoginContent() {
   if ((await auth())?.user?.id) redirect("/");
-  return <main>
-    <p className="label">Client work log</p>
-    <h1>Sign in to Fuya</h1>
-    <LoginForm />
-  </main>;
+  return (
+    <main className="mx-auto mt-[10vh] max-w-md px-4">
+      <Card className="rounded-2xl p-6 sm:p-10">
+        <PageHeading title="Sign in to Fuya" />
+        <LoginForm />
+      </Card>
+    </main>
+  );
 }

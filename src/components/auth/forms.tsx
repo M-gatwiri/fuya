@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { LogOut } from "lucide-react";
 import { signIn, signOut } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,20 +26,20 @@ export function LoginForm() {
     }
   });
 
-  return <form onSubmit={submit} noValidate>
-    <label>Email address
-      <input type="email" autoComplete="username" required {...register("email")} />
-      <small role="alert">{errors.email?.message}</small>
+  return <form className="space-y-5" onSubmit={submit} noValidate>
+    <label className="grid gap-2 text-sm font-semibold">Email address
+      <Input className="h-11 text-base font-normal" aria-invalid={!!errors.email} type="email" autoComplete="username" required {...register("email")} />
+      <small className="text-sm font-normal text-destructive empty:hidden" role="alert">{errors.email?.message}</small>
     </label>
-    <label>Password
-      <input type="password" autoComplete="current-password" required {...register("password")} />
-      <small role="alert">{errors.password?.message}</small>
+    <label className="grid gap-2 text-sm font-semibold">Password
+      <Input className="h-11 text-base font-normal" aria-invalid={!!errors.password} type="password" autoComplete="current-password" required {...register("password")} />
+      <small className="text-sm font-normal text-destructive empty:hidden" role="alert">{errors.password?.message}</small>
     </label>
-    <small role="alert">{errors.root?.message}</small>
-    <button disabled={isSubmitting}>{isSubmitting ? "Signing in…" : "Sign in"}</button>
+    <small className="text-sm font-normal text-destructive empty:hidden" role="alert">{errors.root?.message}</small>
+    <Button type="submit" className="h-11 w-full text-base" disabled={isSubmitting}>{isSubmitting ? "Signing in…" : "Sign in"}</Button>
   </form>;
 }
 
 export function Logout() {
-  return <button onClick={() => signOut({ redirectTo: "/login" })}>Sign out</button>;
+  return <Button variant="ghost" className="text-primary md:-ml-3" onClick={() => signOut({ redirectTo: "/login" })}><LogOut aria-hidden="true" />Sign out</Button>;
 }

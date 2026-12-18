@@ -1,34 +1,34 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  background: #f3f7f6;
-  color: #172f2b;
-  font: 16px/1.5 system-ui, sans-serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: #f3f7f6;
+  --color-foreground: #172f2b;
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-foreground);
+  --color-primary: #086454;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #e0f3ed;
+  --color-accent-foreground: var(--color-primary);
+  --color-muted: #edf3f1;
+  --color-muted-foreground: #526d68;
+  --color-secondary: var(--color-muted);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-border: #dae6e2;
+  --color-input: #b8cac5;
+  --color-ring: #086454;
+  --color-destructive: #ad2534;
 }
-header { padding: 24px 5%; font-size: 24px; font-weight: 750; letter-spacing: -1px; }
-header span { display: inline-block; text-align: center; width: 36px; background: #086454; color: white; border-radius: 12px; }
-main {
-  box-sizing: border-box;
-  width: min(92%, 430px);
-  margin: auto;
-  padding: clamp(24px, 5vw, 44px);
-  background: white;
-  border: 1px solid #dae6e2;
-  border-radius: 20px;
-  box-shadow: 0 12px 42px #10382e0a;
-  overflow-wrap: anywhere;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply min-h-svh bg-background font-sans text-foreground antialiased;
+  }
+  button:enabled {
+    @apply cursor-pointer;
+  }
 }
-.label { margin: 0; color: #086454; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.6px; }
-h1 { margin: 6px 0 28px; font-size: 30px; line-height: 1.25; letter-spacing: -1px; }
-label { display: block; margin-top: 18px; font-size: 14px; font-weight: 600; }
-input, button { box-sizing: border-box; width: 100%; padding: 12px; border-radius: 9px; font: 16px system-ui; }
-input { margin-top: 6px; border: 1px solid #b8cac5; }
-button { margin-top: 24px; background: #086454; border: none; color: white; font-weight: 600; cursor: pointer; }
-button:hover { background: #064c40; }
-button:disabled { opacity: .7; }
-:focus-visible { outline: 3px solid #439b89; outline-offset: 3px; }
-small { display: block; color: #ad2534; font-size: 14px; }

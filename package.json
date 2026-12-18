@@ -16,11 +16,15 @@
     "@hookform/resolvers": "^7.0.22",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@radix-ui/react-slot": "^1.5.4",
     "@react-pdf/renderer": "^4.9.2",
     "@tanstack/react-query": "^5.108.7",
     "@vercel/blob": "^2.9.0",
     "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "next-auth": "^5.0.0-beta.32",
     "react": "19.3.1",
@@ -28,6 +32,7 @@
     "react-hook-form": "^7.93.0",
     "resend": "^6.48.0",
     "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -27,6 +27,8 @@ These are draft v0.1 documents. Check them out before starting related work, and
 
 ## Source and test layout
 
+Use Tailwind utilities for layout, responsive styling and states. Reuse shadcn/ui primitives in `src/components/ui`. Keep `globals.css` limited to Tailwind setup, theme tokens and global defaults.
+
 Keep routing in `src/app`, UI in `src/components`, React hooks in `src/hooks`, and browser utilities in `src/lib`. Put shared validation in `src/schemas`. Create folders as needed.
 Keep server infrastructure in `src/server/lib` and business logic in `src/server/modules/<feature>`. Use feature-prefixed service and repository files with public exports in `index.ts`. Browser code must never import server code.
 Keep tests and test support files under the repository-level `tests/` directory. Mirror source paths under `tests/unit/`, use `tests/integration/` for integration tests and reserve `tests/e2e/` for browser flows. Run `npm test` separately from the application build.
